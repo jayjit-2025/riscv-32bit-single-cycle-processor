@@ -1,0 +1,65 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity alu_tb is
+end alu_tb;
+
+architecture Behavioral of alu_tb is
+
+    signal A       : STD_LOGIC_VECTOR(31 downto 0);
+    signal B       : STD_LOGIC_VECTOR(31 downto 0);
+    signal ALU_Sel : STD_LOGIC_VECTOR(1 downto 0);
+    signal Result  : STD_LOGIC_VECTOR(31 downto 0);
+    signal Zero    : STD_LOGIC;
+
+begin
+
+    uut: entity work.alu
+    port map (
+        A       => A,
+        B       => B,
+        ALU_Sel => ALU_Sel,
+        Result  => Result,
+        Zero    => Zero
+    );
+
+    stimulus: process
+    begin
+
+        -- Test 1: ADD
+        A <= x"0000000A";
+        B <= x"00000014";
+        ALU_Sel <= "00";
+        wait for 10 ns;
+
+        assert Result = x"0000001E"
+        report "ADD test failed"
+        severity error;
+
+        -- Test 2: SUB
+        A <= x"00000032";
+        B <= x"00000014";
+        ALU_Sel <= "01";
+        wait for 10 ns;
+
+        assert Result = x"0000001E"
+        report "SUB test failed"
+        severity error;
+
+        -- Test 3: Zero detection
+        A <= x"0000000A";
+        B <= x"0000000A";
+        ALU_Sel <= "01";
+        wait for 10 ns;
+
+        assert Zero = '1'
+        report "Zero detection failed"
+        severity error;
+
+        report "All ALU tests passed!" severity note;
+
+        wait;
+
+    end process;
+
+end Behavioral;

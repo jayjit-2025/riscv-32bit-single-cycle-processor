@@ -1,0 +1,47 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity alu is
+    Port (
+        A       : in  STD_LOGIC_VECTOR(31 downto 0);
+        B       : in  STD_LOGIC_VECTOR(31 downto 0);
+        ALU_Sel : in  STD_LOGIC_VECTOR(1 downto 0);
+        Result  : out STD_LOGIC_VECTOR(31 downto 0);
+        Zero    : out STD_LOGIC
+    );
+end alu;
+
+architecture Behavioral of alu is
+begin
+
+    process(A, B, ALU_Sel)
+
+        variable temp : UNSIGNED(31 downto 0);
+
+    begin
+
+        case ALU_Sel is
+
+            when "00" =>
+                temp := UNSIGNED(A) + UNSIGNED(B);
+
+            when "01" =>
+                temp := UNSIGNED(A) - UNSIGNED(B);
+
+            when others =>
+                temp := (others => '0');
+
+        end case;
+
+        Result <= STD_LOGIC_VECTOR(temp);
+
+        if temp = 0 then
+            Zero <= '1';
+        else
+            Zero <= '0';
+        end if;
+
+    end process;
+
+end Behavioral;

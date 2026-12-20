@@ -1,0 +1,32 @@
+# GHDL compiled library and temporary build files
+work-obj*.cf
+*.o
+*.exe
+*.ali
+e~*.o
+e~*.adb
+e~*.ali
+*_tb
+alu_tb
+riscv_testbench
+
+# Large or temporary waveform / dump files
+*.vcd
+*.ghw
+*.fst
+*.gtkw.bak
+
+# Keep documentation screenshots in REPORT/output_screenshots/
+!REPORT/output_screenshots/*.png
+!REPORT/output_screenshots/*.jpg
+!REPORT/output_screenshots/*.jpeg
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Operating System files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
