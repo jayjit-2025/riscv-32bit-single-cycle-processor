@@ -109,17 +109,17 @@ Understanding how a central processing unit (CPU) fetches, decodes, and executes
 RISC_V_Processor/
 │
 ├── VHDL/
-│   ├── program_counter.vhd      # 32-bit PC register with async reset
-│   ├── instruction_memory.vhd   # Read-only memory with preloaded test program
-│   ├── control_unit.vhd         # Opcode decoder generating datapath control signals
-│   ├── register_file.vhd        # 32 x 32-bit register file (x0 hardwired to 0)
-│   ├── alu.vhd                  # 32-bit ALU (ADD, SUB) with Zero flag
-│   ├── data_memory.vhd          # 64 x 32-bit word-addressed data memory
-│   └── riscv_processor.vhd      # Top-level structural integration + Immediate Gen
+│   ├── program_counter.vhdl      # 32-bit PC register with async reset
+│   ├── instruction_memory.vhdl   # Read-only memory with preloaded test program
+│   ├── control_unit.vhdl         # Opcode decoder generating datapath control signals
+│   ├── register_file.vhdl        # 32 x 32-bit register file (x0 hardwired to 0)
+│   ├── alu.vhdl                  # 32-bit ALU (ADD, SUB) with Zero flag
+│   ├── data_memory.vhdl          # 64 x 32-bit word-addressed data memory
+│   └── riscv_processor.vhdl      # Top-level structural integration + Immediate Gen
 │
 ├── TESTBENCH/
-│   ├── alu_testbench.vhd        # Unit testbench for the ALU module
-│   └── riscv_testbench.vhd      # Top-level simulation testbench for the processor
+│   ├── alu_testbench.vhdl        # Unit testbench for the ALU module
+│   └── riscv_testbench.vhdl      # Top-level simulation testbench for the processor
 │
 ├── REPORT/
 │   └── output_screenshots/
@@ -137,19 +137,19 @@ RISC_V_Processor/
 
 All modules below correspond directly to the VHDL source files in `VHDL/`.
 
-### 1. Program Counter (`VHDL/program_counter.vhd`)
+### 1. Program Counter (`VHDL/program_counter.vhdl`)
 - **Purpose:** Holds the 32-bit byte address of the current instruction and updates it on each rising clock edge.
 - **Inputs:** `clk`, `reset`, `next_pc (31 downto 0)`.
 - **Outputs:** `pc (31 downto 0)`.
 - **Interaction:** On `reset = '1'`, `pc_reg` is asynchronously cleared to `0x00000000`. On each rising edge of `clk`, `pc_reg` latches `next_pc` from the top-level branch/PC+4 multiplexer. Its output `pc` drives `instruction_memory` and feeds the PC+4 and branch target adders.
 
-### 2. Instruction Memory (`VHDL/instruction_memory.vhd`)
+### 2. Instruction Memory (`VHDL/instruction_memory.vhdl`)
 - **Purpose:** Combinational read-only memory storing the 32-bit RISC-V machine code instructions to execute.
 - **Inputs:** `address (31 downto 0)` (word-indexed using `address(7 downto 2)`).
 - **Outputs:** `instruction (31 downto 0)`.
 - **Interaction:** Receives `pc_current` from the Program Counter and immediately outputs the corresponding 32-bit instruction word. Unmapped addresses return `0x00000000`.
 
-### 3. Control Unit (`VHDL/control_unit.vhd`)
+### 3. Control Unit (`VHDL/control_unit.vhdl`)
 - **Purpose:** Decodes the 7-bit RISC-V opcode field and asserts the control signals required by the datapath for that instruction.
 - **Inputs:** `opcode (6 downto 0)` — wired to `instruction(6 downto 0)`.
 - **Outputs:** `reg_write`, `mem_read`, `mem_write`, `mem_to_reg`, `alu_src`, `branch`, `alu_sel (1 downto 0)`.
@@ -168,13 +168,13 @@ All modules below correspond directly to the VHDL source files in `VHDL/`.
 
 </details>
 
-### 4. Register File (`VHDL/register_file.vhd`)
+### 4. Register File (`VHDL/register_file.vhdl`)
 - **Purpose:** Implements 32 general-purpose 32-bit registers (`x0`–`x31`) supporting two combinational reads and one synchronous write.
 - **Inputs:** `clk`, `reset`, `read_reg1 (4 downto 0)`, `read_reg2 (4 downto 0)`, `write_reg (4 downto 0)`, `write_data (31 downto 0)`, `reg_write`.
 - **Outputs:** `read_data1 (31 downto 0)`, `read_data2 (31 downto 0)`.
 - **Interaction:** Reads source registers `rs1` (`instruction(19 downto 15)`) and `rs2` (`instruction(24 downto 20)`). Register `x0` is hardwired to `0x00000000` on both reads and protected against writes. On `reset = '1'`, all registers are cleared except `x1` (initialized to `0x0000000A` = 10) and `x2` (initialized to `0x00000014` = 20) to seed the test program. On the rising clock edge, when `reg_write = '1'` and `write_reg /= "00000"`, `write_back_data` is written into `rd` (`instruction(11 downto 7)`).
 
-### 5. Immediate Generator (inside `VHDL/riscv_processor.vhd`)
+### 5. Immediate Generator (inside `VHDL/riscv_processor.vhdl`)
 - **Purpose:** Extracts and sign-extends immediate constants from the 32-bit instruction into a 32-bit signed value.
 - **Inputs:** `instruction (31 downto 0)` (specifically `instruction(6 downto 0)` and the format-specific immediate bit slices).
 - **Outputs:** `immediate (31 downto 0)`.
@@ -184,19 +184,19 @@ All modules below correspond directly to the VHDL source files in `VHDL/`.
   - **B-type (`BEQ`, opcode `1100011`):** `instruction(31) & instruction(7) & instruction(30 downto 25) & instruction(11 downto 8) & '0'` sign-extended to 32 bits.
   - **Default:** `0x00000000`.
 
-### 6. Arithmetic Logic Unit — ALU (`VHDL/alu.vhd`)
+### 6. Arithmetic Logic Unit — ALU (`VHDL/alu.vhdl`)
 - **Purpose:** Performs 32-bit arithmetic operations and computes the `Zero` equality flag.
 - **Inputs:** `A (31 downto 0)`, `B (31 downto 0)`, `ALU_Sel (1 downto 0)`.
 - **Outputs:** `Result (31 downto 0)`, `Zero`.
 - **Interaction:** `A` receives `read_data1`. `B` receives either `read_data2` (`alu_src = '0'`) or `immediate` (`alu_src = '1'`). When `ALU_Sel = "00"`, it computes unsigned addition `A + B` (used for `ADD` and `LW`/`SW` address calculation). When `ALU_Sel = "01"`, it computes unsigned subtraction `A - B` (used for `BEQ` comparison). If `Result = 0`, `Zero` is asserted to `'1'`.
 
-### 7. Data Memory (`VHDL/data_memory.vhd`)
+### 7. Data Memory (`VHDL/data_memory.vhdl`)
 - **Purpose:** Implements a 64-word × 32-bit data memory (word-indexed via `address(7 downto 2)`) for storing and loading data.
 - **Inputs:** `clk`, `mem_read`, `mem_write`, `address (31 downto 0)`, `write_data (31 downto 0)`.
 - **Outputs:** `read_data (31 downto 0)`.
 - **Interaction:** Receives the computed memory address from `alu_result` and write data from `read_data2`. Writes occur synchronously on the rising clock edge when `mem_write = '1'`. Reads are combinational when `mem_read = '1'`; otherwise `read_data` outputs `0x00000000`.
 
-### 8. Write-Back & Branch / Next-PC Logic (inside `VHDL/riscv_processor.vhd`)
+### 8. Write-Back & Branch / Next-PC Logic (inside `VHDL/riscv_processor.vhdl`)
 - **Write-Back Multiplexer:** Selects `memory_data` when `mem_to_reg = '1'` (`LW`), otherwise selects `alu_result` (`ADD`). Output `write_back_data` connects back to the Register File's `write_data` port.
 - **Branch & Next-PC Logic:** Computes `pc_plus4 = pc_current + 4` and `branch_target = pc_current + signed(immediate)`. Sets `pc_next = branch_target` when `branch = '1' and zero_flag = '1'`; otherwise `pc_next = pc_plus4`. Feeds `pc_next` back to the Program Counter.
 
@@ -206,14 +206,14 @@ All modules below correspond directly to the VHDL source files in `VHDL/`.
 
 ```mermaid
 flowchart LR
-    PC["Program Counter\n(program_counter.vhd)"]
-    IM["Instruction Memory\n(instruction_memory.vhd)"]
-    CU["Control Unit\n(control_unit.vhd)"]
-    RF["Register File\n(register_file.vhd)"]
-    IMM["Immediate Generator\n(in riscv_processor.vhd)"]
+    PC["Program Counter\n(program_counter.vhdl)"]
+    IM["Instruction Memory\n(instruction_memory.vhdl)"]
+    CU["Control Unit\n(control_unit.vhdl)"]
+    RF["Register File\n(register_file.vhdl)"]
+    IMM["Immediate Generator\n(in riscv_processor.vhdl)"]
     ALUMUX["MUX\n(alu_src)"]
-    ALU["ALU\n(alu.vhd)"]
-    DM["Data Memory\n(data_memory.vhd)"]
+    ALU["ALU\n(alu.vhdl)"]
+    DM["Data Memory\n(data_memory.vhdl)"]
     WBMUX["Write-Back MUX\n(mem_to_reg)"]
     PCADD["PC + 4"]
     BRADD["PC + Immediate"]
@@ -275,18 +275,18 @@ This project implements a focused four-instruction subset of the RV32I base inte
 - **`LW x4, 0(x0)`**: Computes effective address `x0 + 0 = 0x00`, reads word `0` (`30`) from Data Memory, and writes it into `x4`.
 - **`BEQ x3, x4, +8`**: Subtracts `x3 - x4`. Since both equal `30`, the ALU sets `Zero = '1'`, and `pc_next` jumps from `0x0C` to `0x0C + 8 = 0x14`, skipping the instruction at `0x10`.
 
-> **Note:** Instruction decoding in `control_unit.vhd` inspects only the 7-bit `opcode` field (it does not additionally check `funct3`/`funct7`), which is sufficient for this four-instruction academic subset.
+> **Note:** Instruction decoding in `control_unit.vhdl` inspects only the 7-bit `opcode` field (it does not additionally check `funct3`/`funct7`), which is sufficient for this four-instruction academic subset.
 
 ---
 
 ## Input and Output
 
-Based directly on the top-level entity `riscv_processor` in [riscv_processor.vhd](VHDL/riscv_processor.vhd):
+Based directly on the top-level entity `riscv_processor` in [riscv_processor.vhdl](VHDL/riscv_processor.vhdl):
 
 ### Primary Inputs
 | Port | Width | Description |
 | :--- | :---: | :--- |
-| `clk` | 1-bit | Master clock signal (10 ns period in `riscv_testbench.vhd`, toggling every 5 ns). |
+| `clk` | 1-bit | Master clock signal (10 ns period in `riscv_testbench.vhdl`, toggling every 5 ns). |
 | `reset` | 1-bit | Asynchronous active-high reset initializing PC to `0`, `x1 = 10`, `x2 = 20`, and all other registers to `0`. |
 
 Internal data inputs supplied during execution include the fetched 32-bit instruction from `instruction_memory`, register operands (`read_data1`, `read_data2`), sign-extended immediates (`immediate`), and read data from `data_memory` (`memory_data`).
@@ -321,7 +321,7 @@ Every instruction executes within a single clock cycle through the following seq
 
 ## Instruction Execution Example
 
-The following six-instruction program is hardcoded in [instruction_memory.vhd](VHDL/instruction_memory.vhd):
+The following six-instruction program is hardcoded in [instruction_memory.vhdl](VHDL/instruction_memory.vhdl):
 
 | Address | Machine Code | Assembly | Expected Operation |
 | :---: | :---: | :--- | :--- |
@@ -386,8 +386,8 @@ The simulation follows standard GHDL analysis, elaboration, and run steps using 
 ### 1. ALU Unit Test (`alu_tb`)
 
 ```powershell
-ghdl -a --std=08 VHDL/alu.vhd
-ghdl -a --std=08 TESTBENCH/alu_testbench.vhd
+ghdl -a --std=08 VHDL/alu.vhdl
+ghdl -a --std=08 TESTBENCH/alu_testbench.vhdl
 ghdl -e --std=08 alu_tb
 ghdl -r --std=08 alu_tb --vcd=REPORT/output_screenshots/alu.vcd
 ```
@@ -395,14 +395,14 @@ ghdl -r --std=08 alu_tb --vcd=REPORT/output_screenshots/alu.vcd
 ### 2. Full RISC-V Processor Simulation (`riscv_testbench`)
 
 ```powershell
-ghdl -a --std=08 VHDL/alu.vhd
-ghdl -a --std=08 VHDL/register_file.vhd
-ghdl -a --std=08 VHDL/control_unit.vhd
-ghdl -a --std=08 VHDL/instruction_memory.vhd
-ghdl -a --std=08 VHDL/data_memory.vhd
-ghdl -a --std=08 VHDL/program_counter.vhd
-ghdl -a --std=08 VHDL/riscv_processor.vhd
-ghdl -a --std=08 TESTBENCH/riscv_testbench.vhd
+ghdl -a --std=08 VHDL/alu.vhdl
+ghdl -a --std=08 VHDL/register_file.vhdl
+ghdl -a --std=08 VHDL/control_unit.vhdl
+ghdl -a --std=08 VHDL/instruction_memory.vhdl
+ghdl -a --std=08 VHDL/data_memory.vhdl
+ghdl -a --std=08 VHDL/program_counter.vhdl
+ghdl -a --std=08 VHDL/riscv_processor.vhdl
+ghdl -a --std=08 TESTBENCH/riscv_testbench.vhdl
 ghdl -e --std=08 riscv_testbench
 ghdl -r --std=08 riscv_testbench --stop-time=200ns --vcd=REPORT/output_screenshots/riscv_processor.vcd
 ```
@@ -413,7 +413,7 @@ ghdl -r --std=08 riscv_testbench --stop-time=200ns --vcd=REPORT/output_screensho
 gtkwave REPORT/output_screenshots/riscv_processor.vcd
 ```
 
-> **Note:** `TESTBENCH/riscv_testbench.vhd` uses an infinite clock generator (`clk <= not clk after 5 ns;`) and asserts `reset <= '1'` for `20 ns`, followed by `reset <= '0'` and a `100 ns` wait before printing `"RISC-V Processor Simulation Completed!"`. Passing `--stop-time=200ns` stops the simulation cleanly so the trace matches the captured waveform window (`0 ns` to `200 ns`).
+> **Note:** `TESTBENCH/riscv_testbench.vhdl` uses an infinite clock generator (`clk <= not clk after 5 ns;`) and asserts `reset <= '1'` for `20 ns`, followed by `reset <= '0'` and a `100 ns` wait before printing `"RISC-V Processor Simulation Completed!"`. Passing `--stop-time=200ns` stops the simulation cleanly so the trace matches the captured waveform window (`0 ns` to `200 ns`).
 
 ---
 
@@ -474,7 +474,7 @@ Focused view showing `SW` asserting `debug_mem_write` (`25–35 ns`), `LW` asser
 
 It is important to distinguish between **successful waveform simulation** and **comprehensive functional verification**:
 
-- `riscv_testbench.vhd` currently exposes only six top-level debug signals (`debug_pc`, `debug_instruction`, `debug_alu_result`, `debug_reg_write`, `debug_mem_write`, `debug_zero`). It does not directly export internal register contents (e.g., `x3`, `x4`, `x6`) or Data Memory word values to top-level ports, nor does it include automated `assert` statements.
+- `riscv_testbench.vhdl` currently exposes only six top-level debug signals (`debug_pc`, `debug_instruction`, `debug_alu_result`, `debug_reg_write`, `debug_mem_write`, `debug_zero`). It does not directly export internal register contents (e.g., `x3`, `x4`, `x6`) or Data Memory word values to top-level ports, nor does it include automated `assert` statements.
 - Therefore, while the waveform directly confirms that the control sequence and branch jump (`0x0C → 0x14`) executed correctly (which depends on `x3 = x4`), checking the exact stored data inside `data_memory` and `register_file` requires inspecting internal hierarchy signals in GTKWave or adding testbench assertions.
 - Only four instructions (`ADD`, `SW`, `LW`, `BEQ`) are implemented, decoded solely from the 7-bit `opcode`.
 - `x1` and `x2` are pre-initialized on reset for demonstration purposes rather than loaded via `ADDI` instructions.
@@ -490,8 +490,8 @@ This project successfully designs, integrates, and simulates a simplified 32-bit
 ## Future Scope
 
 - Implement additional RV32I instructions such as `SUB`, `AND`, `OR`, `SLT`, `ADDI`, `BNE`, `JAL`, and `JALR`.
-- Decode `funct3` and `funct7` fields in `control_unit.vhd` to distinguish R-type and I-type operations accurately.
-- Add automated self-checking `assert` statements in `riscv_testbench.vhd` and expose optional register/memory inspection ports for thorough verification.
+- Decode `funct3` and `funct7` fields in `control_unit.vhdl` to distinguish R-type and I-type operations accurately.
+- Add automated self-checking `assert` statements in `riscv_testbench.vhdl` and expose optional register/memory inspection ports for thorough verification.
 - Expand Instruction Memory and Data Memory to run loops, array operations, and multi-function test programs.
 - Extend the single-cycle architecture into a classic 5-stage pipelined RISC-V processor (IF, ID, EX, MEM, WB) with hazard detection and forwarding.
 

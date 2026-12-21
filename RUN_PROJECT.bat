@@ -43,36 +43,36 @@ if not exist "REPORT\output_screenshots" (
 REM 3. Compile all existing VHDL files in dependency order (VHDL-2008)
 echo [STEP 1/3] Compiling VHDL source files and testbench (--std=08)...
 
-echo   - VHDL\alu.vhd
-ghdl -a --std=08 VHDL\alu.vhd
+echo   - VHDL\alu.vhdl
+ghdl -a --std=08 VHDL\alu.vhdl
 if errorlevel 1 goto :compile_error
 
-echo   - VHDL\register_file.vhd
-ghdl -a --std=08 VHDL\register_file.vhd
+echo   - VHDL\register_file.vhdl
+ghdl -a --std=08 VHDL\register_file.vhdl
 if errorlevel 1 goto :compile_error
 
-echo   - VHDL\control_unit.vhd
-ghdl -a --std=08 VHDL\control_unit.vhd
+echo   - VHDL\control_unit.vhdl
+ghdl -a --std=08 VHDL\control_unit.vhdl
 if errorlevel 1 goto :compile_error
 
-echo   - VHDL\instruction_memory.vhd
-ghdl -a --std=08 VHDL\instruction_memory.vhd
+echo   - VHDL\instruction_memory.vhdl
+ghdl -a --std=08 VHDL\instruction_memory.vhdl
 if errorlevel 1 goto :compile_error
 
-echo   - VHDL\data_memory.vhd
-ghdl -a --std=08 VHDL\data_memory.vhd
+echo   - VHDL\data_memory.vhdl
+ghdl -a --std=08 VHDL\data_memory.vhdl
 if errorlevel 1 goto :compile_error
 
-echo   - VHDL\program_counter.vhd
-ghdl -a --std=08 VHDL\program_counter.vhd
+echo   - VHDL\program_counter.vhdl
+ghdl -a --std=08 VHDL\program_counter.vhdl
 if errorlevel 1 goto :compile_error
 
-echo   - VHDL\riscv_processor.vhd
-ghdl -a --std=08 VHDL\riscv_processor.vhd
+echo   - VHDL\riscv_processor.vhdl
+ghdl -a --std=08 VHDL\riscv_processor.vhdl
 if errorlevel 1 goto :compile_error
 
-echo   - TESTBENCH\riscv_testbench.vhd
-ghdl -a --std=08 TESTBENCH\riscv_testbench.vhd
+echo   - TESTBENCH\riscv_testbench.vhdl
+ghdl -a --std=08 TESTBENCH\riscv_testbench.vhdl
 if errorlevel 1 goto :compile_error
 
 echo [OK] All VHDL files compiled successfully.
