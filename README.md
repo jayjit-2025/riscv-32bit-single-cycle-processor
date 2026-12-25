@@ -5,6 +5,8 @@
 ![GHDL](https://img.shields.io/badge/Simulator-GHDL-green?style=flat-square)
 ![GTKWave](https://img.shields.io/badge/Waveform-GTKWave-purple?style=flat-square)
 ![Academic Project](https://img.shields.io/badge/Type-Academic%20Project%20(CS391)-lightgrey?style=flat-square)
+![VHDL CI](https://github.com/jayjit-2025/riscv-32bit-single-cycle-processor/actions/workflows/vhdl-ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)
 
 A hardware design and simulation project implementing a simplified 32-bit single-cycle RISC-V processor using VHDL, demonstrating instruction execution, arithmetic operations, memory access, and conditional branching.
 
@@ -127,8 +129,16 @@ RISC_V_Processor/
 │       ├── riscv_active_execution_zoom.png     # Zoomed active execution (0–85 ns)
 │       └── riscv_branch_jump_detail.png        # Zoomed memory & branch jump (20–80 ns)
 │
+├── .github/
+│   └── workflows/
+│       └── vhdl-ci.yml              # GitHub Actions CI for GHDL simulation
+├── .gitattributes                   # Consistent LF/CRLF line-ending rules
 ├── .gitignore
-└── README.md
+├── LICENSE                          # MIT License
+├── Makefile                         # Cross-platform build/simulation targets
+├── README.md
+├── RUN_PROJECT.bat                  # Windows batch script for processor simulation
+└── run_alu_test.bat                 # Windows batch script for ALU unit test
 ```
 
 ---
