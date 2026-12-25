@@ -29,6 +29,12 @@ begin
             when "01" =>
                 temp := UNSIGNED(A) - UNSIGNED(B);
 
+            when "10" =>
+                temp := UNSIGNED(A and B);
+
+            when "11" =>
+                temp := UNSIGNED(A or B);
+
             when others =>
                 temp := (others => '0');
 
