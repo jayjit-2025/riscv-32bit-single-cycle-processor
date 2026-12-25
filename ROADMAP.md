@@ -3,8 +3,8 @@
 Each item below is a genuine, incremental improvement to the 32-bit single-cycle RISC-V processor. Every scheduled run implements the next unchecked (`[ ]`) item, verifies it with GHDL (`--std=08`), marks it `[x]`, commits with a Conventional Commit message, and pushes to `origin main`.
 
 ## Day 1 — ALU Logical Operations (Dec 26)
-- [ ] **01.** `docs: document ALU expansion plan and opcode mapping in docs/ALU_DESIGN.md`
-- [ ] **02.** `feat(alu): add AND and OR bitwise operations to VHDL/alu.vhdl`
+- [x] **01.** `docs: document ALU expansion plan and opcode mapping in docs/ALU_DESIGN.md`
+- [x] **02.** `feat(alu): add AND and OR bitwise operations to VHDL/alu.vhdl`
 - [ ] **03.** `feat(alu): add XOR bitwise operation to VHDL/alu.vhdl`
 
 ## Day 2 — ALU Shifts & Tests (Dec 27)
