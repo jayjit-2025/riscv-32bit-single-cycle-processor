@@ -1,0 +1,43 @@
+name: VHDL CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GHDL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghdl
+
+      - name: Compile VHDL sources and testbenches
+        run: |
+          ghdl -a --std=08 \
+            VHDL/alu.vhdl \
+            VHDL/register_file.vhdl \
+            VHDL/control_unit.vhdl \
+            VHDL/instruction_memory.vhdl \
+            VHDL/data_memory.vhdl \
+            VHDL/program_counter.vhdl \
+            VHDL/riscv_processor.vhdl \
+            TESTBENCH/alu_testbench.vhdl \
+            TESTBENCH/riscv_testbench.vhdl
+
+      - name: Elaborate and run ALU unit testbench
+        run: |
+          ghdl -e --std=08 alu_tb
+          ghdl -r --std=08 alu_tb --assert-level=error
+
+      - name: Elaborate and run RISC-V processor testbench
+        run: |
+          ghdl -e --std=08 riscv_testbench
+          ghdl -r --std=08 riscv_testbench --stop-time=200ns --assert-level=error
