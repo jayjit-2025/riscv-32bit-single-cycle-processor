@@ -1,0 +1,23 @@
+# Default text file handling
+* text=auto
+
+# Enforce LF for VHDL sources, Markdown, Makefile, and YAML
+*.vhdl text eol=lf
+*.vhd text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Makefile text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+LICENSE text eol=lf
+
+# Enforce CRLF for Windows batch scripts
+*.bat text eol=crlf
+
+# Binary image assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
