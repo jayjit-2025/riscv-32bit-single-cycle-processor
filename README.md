@@ -507,6 +507,22 @@ This project successfully designs, integrates, and simulates a simplified 32-bit
 
 ---
 
+## Additional Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md)
+- [ALU Design & Expansion](docs/ALU_DESIGN.md)
+- [Control Signal Reference](docs/CONTROL_SIGNALS.md)
+- [Register File Map](docs/REGISTER_MAP.md)
+- [Memory Map](docs/MEMORY_MAP.md)
+- [Branch Logic (`BEQ`)](docs/BRANCH_LOGIC.md)
+- [Single-Cycle Timing Notes](docs/TIMING_ANALYSIS.md)
+- [Instruction Set Guide](docs/INSTRUCTION_GUIDE.md)
+- [Simulation Guide](docs/SIMULATION_GUIDE.md)
+- [Testbench Guide](docs/TESTBENCH_GUIDE.md)
+- [Contributing Guidelines](docs/CONTRIBUTING.md)
+
+---
+
 ## Bibliography
 
 1. Waterman, A., & Asanović, K. (Eds.). *The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA*. RISC-V International. https://riscv.org/technical/specifications/
