@@ -5,6 +5,7 @@ entity control_unit is
     Port (
         opcode     : in STD_LOGIC_VECTOR(6 downto 0);
         funct3     : in STD_LOGIC_VECTOR(2 downto 0) := (others => '0');
+        funct7     : in STD_LOGIC_VECTOR(6 downto 0) := (others => '0');
         reg_write  : out STD_LOGIC;
         mem_read   : out STD_LOGIC;
         mem_write  : out STD_LOGIC;
