@@ -7,8 +7,9 @@ entity alu is
         A       : in  STD_LOGIC_VECTOR(31 downto 0);
         B       : in  STD_LOGIC_VECTOR(31 downto 0);
         ALU_Sel : in  STD_LOGIC_VECTOR(1 downto 0);
-        Result  : out STD_LOGIC_VECTOR(31 downto 0);
-        Zero    : out STD_LOGIC
+        Result     : out STD_LOGIC_VECTOR(31 downto 0);
+        XOR_Result : out STD_LOGIC_VECTOR(31 downto 0);
+        Zero       : out STD_LOGIC
     );
 end alu;
 
@@ -41,6 +42,7 @@ begin
         end case;
 
         Result <= STD_LOGIC_VECTOR(temp);
+        XOR_Result <= A xor B;
 
         if temp = 0 then
             Zero <= '1';

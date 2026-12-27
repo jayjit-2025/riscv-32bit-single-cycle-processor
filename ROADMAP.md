@@ -5,7 +5,7 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 ## Day 1 — ALU Logical Operations (Dec 26)
 - [x] **01.** `docs: document ALU expansion plan and opcode mapping in docs/ALU_DESIGN.md`
 - [x] **02.** `feat(alu): add AND and OR bitwise operations to VHDL/alu.vhdl`
-- [ ] **03.** `feat(alu): add XOR bitwise operation to VHDL/alu.vhdl`
+- [x] **03.** `feat(alu): add XOR bitwise operation to VHDL/alu.vhdl`
 
 ## Day 2 — ALU Shifts & Tests (Dec 27)
 - [ ] **04.** `feat(alu): add SLT (set less than) signed comparison to VHDL/alu.vhdl`
