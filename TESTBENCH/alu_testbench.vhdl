@@ -8,7 +8,7 @@ architecture Behavioral of alu_tb is
 
     signal A       : STD_LOGIC_VECTOR(31 downto 0);
     signal B       : STD_LOGIC_VECTOR(31 downto 0);
-    signal ALU_Sel : STD_LOGIC_VECTOR(1 downto 0);
+    signal ALU_Sel : STD_LOGIC_VECTOR(3 downto 0);
     signal Result  : STD_LOGIC_VECTOR(31 downto 0);
     signal Zero    : STD_LOGIC;
 
@@ -29,7 +29,7 @@ begin
         -- Test 1: ADD
         A <= x"0000000A";
         B <= x"00000014";
-        ALU_Sel <= "00";
+        ALU_Sel <= "0000";
         wait for 10 ns;
 
         assert Result = x"0000001E"
@@ -39,7 +39,7 @@ begin
         -- Test 2: SUB
         A <= x"00000032";
         B <= x"00000014";
-        ALU_Sel <= "01";
+        ALU_Sel <= "0001";
         wait for 10 ns;
 
         assert Result = x"0000001E"
@@ -49,7 +49,7 @@ begin
         -- Test 3: Zero detection
         A <= x"0000000A";
         B <= x"0000000A";
-        ALU_Sel <= "01";
+        ALU_Sel <= "0001";
         wait for 10 ns;
 
         assert Zero = '1'

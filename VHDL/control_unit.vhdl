@@ -12,7 +12,7 @@ entity control_unit is
         mem_to_reg : out STD_LOGIC;
         alu_src    : out STD_LOGIC;
         branch     : out STD_LOGIC;
-        alu_sel    : out STD_LOGIC_VECTOR(1 downto 0)
+        alu_sel    : out STD_LOGIC_VECTOR(3 downto 0)
     );
 end control_unit;
 
@@ -28,14 +28,14 @@ begin
         mem_to_reg <= '0';
         alu_src    <= '0';
         branch     <= '0';
-        alu_sel    <= "00";
+        alu_sel    <= "0000";
 
         case opcode is
 
             -- ADD
             when "0110011" =>
                 reg_write <= '1';
-                alu_sel <= "00";
+                alu_sel <= "0000";
 
             -- LW
             when "0000011" =>
@@ -43,18 +43,18 @@ begin
                 mem_read <= '1';
                 mem_to_reg <= '1';
                 alu_src <= '1';
-                alu_sel <= "00";
+                alu_sel <= "0000";
 
             -- SW
             when "0100011" =>
                 mem_write <= '1';
                 alu_src <= '1';
-                alu_sel <= "00";
+                alu_sel <= "0000";
 
             -- BEQ
             when "1100011" =>
                 branch <= '1';
-                alu_sel <= "01";
+                alu_sel <= "0001";
 
             when others =>
                 null;

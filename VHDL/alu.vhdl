@@ -6,7 +6,7 @@ entity alu is
     Port (
         A       : in  STD_LOGIC_VECTOR(31 downto 0);
         B       : in  STD_LOGIC_VECTOR(31 downto 0);
-        ALU_Sel : in  STD_LOGIC_VECTOR(1 downto 0);
+        ALU_Sel    : in  STD_LOGIC_VECTOR(3 downto 0);
         Result     : out STD_LOGIC_VECTOR(31 downto 0);
         XOR_Result : out STD_LOGIC_VECTOR(31 downto 0);
         Zero       : out STD_LOGIC
@@ -24,17 +24,20 @@ begin
 
         case ALU_Sel is
 
-            when "00" =>
+            when "0000" =>
                 temp := UNSIGNED(A) + UNSIGNED(B);
 
-            when "01" =>
+            when "0001" =>
                 temp := UNSIGNED(A) - UNSIGNED(B);
 
-            when "10" =>
+            when "0010" =>
                 temp := UNSIGNED(A and B);
 
-            when "11" =>
+            when "0011" =>
                 temp := UNSIGNED(A or B);
+
+            when "0100" =>
+                temp := UNSIGNED(A xor B);
 
             when others =>
                 temp := (others => '0');

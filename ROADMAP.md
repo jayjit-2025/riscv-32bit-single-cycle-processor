@@ -15,7 +15,7 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 ## Day 3 — Control Unit Decoding (Dec 28)
 - [x] **07.** `feat(control): add funct3 input port to VHDL/control_unit.vhdl`
 - [x] **08.** `feat(control): add funct7 input port to VHDL/control_unit.vhdl`
-- [ ] **09.** `feat(control): widen alu_sel to 4 bits for R-type and I-type decoding`
+- [x] **09.** `feat(control): widen alu_sel to 4 bits for R-type and I-type decoding`
 
 ## Day 4 — R-Type Integration (Dec 29)
 - [ ] **10.** `feat(cpu): wire funct3 and funct7 signals in VHDL/riscv_processor.vhdl`

@@ -42,7 +42,7 @@ architecture Behavioral of riscv_processor is
 
     signal mem_to_reg, alu_src, branch : STD_LOGIC;
 
-    signal alu_sel : STD_LOGIC_VECTOR(1 downto 0);
+    signal alu_sel : STD_LOGIC_VECTOR(3 downto 0);
 
     signal zero_flag : STD_LOGIC;
 
