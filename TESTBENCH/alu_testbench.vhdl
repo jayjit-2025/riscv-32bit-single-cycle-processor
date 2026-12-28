@@ -56,6 +56,48 @@ begin
         report "Zero detection failed"
         severity error;
 
+        -- Test 4: AND
+        A <= x"0000000F";
+        B <= x"00000003";
+        ALU_Sel <= "0010";
+        wait for 10 ns;
+        assert Result = x"00000003" report "AND test failed" severity error;
+
+        -- Test 5: OR
+        A <= x"0000000C";
+        B <= x"00000003";
+        ALU_Sel <= "0011";
+        wait for 10 ns;
+        assert Result = x"0000000F" report "OR test failed" severity error;
+
+        -- Test 6: XOR
+        A <= x"0000000F";
+        B <= x"00000003";
+        ALU_Sel <= "0100";
+        wait for 10 ns;
+        assert Result = x"0000000C" report "XOR test failed" severity error;
+
+        -- Test 7: SLT (signed: -5 < 3)
+        A <= x"FFFFFFFB";
+        B <= x"00000003";
+        ALU_Sel <= "0101";
+        wait for 10 ns;
+        assert Result = x"00000001" report "SLT test failed" severity error;
+
+        -- Test 8: SLL (1 << 4 = 16)
+        A <= x"00000001";
+        B <= x"00000004";
+        ALU_Sel <= "0110";
+        wait for 10 ns;
+        assert Result = x"00000010" report "SLL test failed" severity error;
+
+        -- Test 9: SRL (16 >> 2 = 4)
+        A <= x"00000010";
+        B <= x"00000002";
+        ALU_Sel <= "0111";
+        wait for 10 ns;
+        assert Result = x"00000004" report "SRL test failed" severity error;
+
         report "All ALU tests passed!" severity note;
 
         wait;
