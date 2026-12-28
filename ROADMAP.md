@@ -9,7 +9,7 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 
 ## Day 2 — ALU Shifts & Tests (Dec 27)
 - [x] **04.** `feat(alu): add SLT (set less than) signed comparison to VHDL/alu.vhdl`
-- [ ] **05.** `feat(alu): add SLL and SRL shift operations to VHDL/alu.vhdl`
+- [x] **05.** `feat(alu): add SLL and SRL shift operations to VHDL/alu.vhdl`
 - [ ] **06.** `test(alu): expand TESTBENCH/alu_testbench.vhdl to verify all new ALU operations`
 
 ## Day 3 — Control Unit Decoding (Dec 28)

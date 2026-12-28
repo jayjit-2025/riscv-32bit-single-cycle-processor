@@ -46,6 +46,12 @@ begin
                     temp := (others => '0');
                 end if;
 
+            when "0110" =>
+                temp := shift_left(UNSIGNED(A), to_integer(UNSIGNED(B(4 downto 0))));
+
+            when "0111" =>
+                temp := shift_right(UNSIGNED(A), to_integer(UNSIGNED(B(4 downto 0))));
+
             when others =>
                 temp := (others => '0');
 
