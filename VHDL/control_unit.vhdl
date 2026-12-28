@@ -51,6 +51,12 @@ begin
                     when others => alu_sel <= "0000";
                 end case;
 
+            -- I-type arithmetic/logical (ADDI, ANDI, ORI, XORI)
+            when "0010011" =>
+                reg_write <= '1';
+                alu_src <= '1';
+                alu_sel <= "0000"; -- ADDI default
+
             -- LW
             when "0000011" =>
                 reg_write <= '1';

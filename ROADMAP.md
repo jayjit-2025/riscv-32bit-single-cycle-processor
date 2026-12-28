@@ -23,7 +23,7 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 - [x] **12.** `docs: update README.md supported R-type instructions`
 
 ## Day 5 — I-Type Arithmetic (Dec 30)
-- [ ] **13.** `feat(control): decode ADDI opcode (0010011) in VHDL/control_unit.vhdl`
+- [x] **13.** `feat(control): decode ADDI opcode (0010011) in VHDL/control_unit.vhdl`
 - [ ] **14.** `feat(cpu): add I-type immediate handling for ADDI in VHDL/riscv_processor.vhdl`
 - [ ] **15.** `test(cpu): verify ADDI execution via GHDL simulation`
 
