@@ -41,6 +41,18 @@ begin
             when "000101" =>
                 instruction <= x"00208333";
 
+            -- SUB x7, x2, x1 (20 - 10 = 10)
+            when "000110" =>
+                instruction <= x"401103B3";
+
+            -- AND x8, x2, x1 (20 & 10 = 0)
+            when "000111" =>
+                instruction <= x"00117433";
+
+            -- OR x9, x2, x1 (20 | 10 = 30)
+            when "001000" =>
+                instruction <= x"001164B3";
+
             when others =>
                 instruction <= x"00000000";
 
