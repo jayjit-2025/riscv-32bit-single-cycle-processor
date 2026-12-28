@@ -274,6 +274,9 @@ This project implements a focused four-instruction subset of the RV32I base inte
 | Instruction | Type | Machine Code (in Test Program) | Description | Purpose |
 | :--- | :---: | :---: | :--- | :--- |
 | **`ADD`** | R-type | `0x002081B3`, `0x001082B3`, `0x00208333` | Adds two source registers and stores the result in a destination register. | Arithmetic operation |
+| **`SUB`** | R-type | `0x401103B3` | Subtracts `rs2` from `rs1` (`funct7 = 0100000`, `funct3 = 000`). | Arithmetic operation |
+| **`AND`** | R-type | `0x00117433` | Bitwise AND of two registers (`funct3 = 111`). | Logical operation |
+| **`OR`** | R-type | `0x001164B3` | Bitwise OR of two registers (`funct3 = 110`). | Logical operation |
 | **`SW`** | S-type | `0x00302023` | Stores a 32-bit word from a source register into data memory. | Memory write |
 | **`LW`** | I-type | `0x00002203` | Loads a 32-bit word from data memory into a destination register. | Memory read |
 | **`BEQ`** | B-type | `0x00418463` | Compares two registers by subtraction; branches by signed offset if equal. | Conditional branching |
