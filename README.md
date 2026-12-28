@@ -522,6 +522,10 @@ This project successfully designs, integrates, and simulates a simplified 32-bit
 - [Instruction Set Guide](docs/INSTRUCTION_GUIDE.md)
 - [Simulation Guide](docs/SIMULATION_GUIDE.md)
 - [Testbench Guide](docs/TESTBENCH_GUIDE.md)
+- [Instruction Set Reference (Implemented)](docs/INSTRUCTION_SET.md)
+- [Glossary](docs/GLOSSARY.md)
+- [Troubleshooting (GHDL & GTKWave)](docs/TROUBLESHOOTING.md)
+- [Changelog](CHANGELOG.md)
 - [Contributing Guidelines](docs/CONTRIBUTING.md)
 
 ---

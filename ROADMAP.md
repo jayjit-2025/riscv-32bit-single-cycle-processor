@@ -54,8 +54,8 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 
 ## Day 11 — Self-Checking Testbenches (Jan 5)
 - [ ] **31.** `test(cpu): add self-checking assertions to TESTBENCH/riscv_testbench.vhdl`
-- [ ] **32.** `test(control): add standalone TESTBENCH/control_unit_testbench.vhdl`
-- [ ] **33.** `test(regfile): add standalone TESTBENCH/register_file_testbench.vhdl`
+- [x] **32.** `test(control): add standalone TESTBENCH/control_unit_testbench.vhdl`
+- [x] **33.** `test(regfile): add standalone TESTBENCH/register_file_testbench.vhdl`
 
 ## Day 12 — Immediate Generator Refactor (Jan 6)
 - [ ] **34.** `refactor(imm): extract VHDL/immediate_generator.vhdl from riscv_processor.vhdl`
@@ -63,16 +63,16 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 - [ ] **36.** `test(imm): add standalone TESTBENCH/immediate_generator_testbench.vhdl`
 
 ## Day 13 — Memory & PC Unit Tests + CI (Jan 7)
-- [ ] **37.** `test(mem): add standalone TESTBENCH/data_memory_testbench.vhdl`
-- [ ] **38.** `test(pc): add standalone TESTBENCH/program_counter_testbench.vhdl`
+- [x] **37.** `test(mem): add standalone TESTBENCH/data_memory_testbench.vhdl`
+- [x] **38.** `test(pc): add standalone TESTBENCH/program_counter_testbench.vhdl`
 - [ ] **39.** `ci: update Makefile and .github/workflows/vhdl-ci.yml to run all testbenches`
 
 ## Day 14 — Technical Documentation (Jan 8)
-- [ ] **40.** `docs: add docs/INSTRUCTION_SET.md reference table`
+- [x] **40.** `docs: add docs/INSTRUCTION_SET.md reference table`
 - [ ] **41.** `docs: add docs/ARCHITECTURE.md datapath walkthrough`
 - [ ] **42.** `docs: add docs/TESTBENCH_GUIDE.md verification guide`
 
 ## Day 15 — Final Polish & Release Summary (Jan 9)
 - [ ] **43.** `docs: update README.md with complete implemented instruction set`
 - [ ] **44.** `build: update RUN_PROJECT.bat to run the full verification suite`
-- [ ] **45.** `docs: add CHANGELOG.md summarizing all 45 improvements`
+- [x] **45.** `docs: add CHANGELOG.md summarizing all 45 improvements`
