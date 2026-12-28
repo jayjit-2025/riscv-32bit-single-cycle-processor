@@ -39,6 +39,13 @@ begin
             when "0100" =>
                 temp := UNSIGNED(A xor B);
 
+            when "0101" =>
+                if SIGNED(A) < SIGNED(B) then
+                    temp := to_unsigned(1, 32);
+                else
+                    temp := (others => '0');
+                end if;
+
             when others =>
                 temp := (others => '0');
 
