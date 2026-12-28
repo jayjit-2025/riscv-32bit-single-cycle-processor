@@ -18,7 +18,7 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 - [x] **09.** `feat(control): widen alu_sel to 4 bits for R-type and I-type decoding`
 
 ## Day 4 — R-Type Integration (Dec 29)
-- [ ] **10.** `feat(cpu): wire funct3 and funct7 signals in VHDL/riscv_processor.vhdl`
+- [x] **10.** `feat(cpu): wire funct3 and funct7 signals in VHDL/riscv_processor.vhdl`
 - [ ] **11.** `test(cpu): add SUB, AND, OR R-type instructions to instruction_memory.vhdl`
 - [ ] **12.** `docs: update README.md supported R-type instructions`
 

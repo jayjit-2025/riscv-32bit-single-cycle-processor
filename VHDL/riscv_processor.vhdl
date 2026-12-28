@@ -73,6 +73,8 @@ begin
     CU_UNIT: entity work.control_unit
     port map (
         opcode => instruction(6 downto 0),
+        funct3 => instruction(14 downto 12),
+        funct7 => instruction(31 downto 25),
         reg_write => reg_write,
         mem_read => mem_read,
         mem_write => mem_write,

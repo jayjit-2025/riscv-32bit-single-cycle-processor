@@ -19,7 +19,7 @@ end control_unit;
 architecture Behavioral of control_unit is
 begin
 
-    process(opcode)
+    process(opcode, funct3, funct7)
     begin
 
         reg_write  <= '0';
@@ -32,10 +32,24 @@ begin
 
         case opcode is
 
-            -- ADD
+            -- R-type (ADD, SUB, AND, OR, XOR, SLT, SLL, SRL)
             when "0110011" =>
                 reg_write <= '1';
-                alu_sel <= "0000";
+                case funct3 is
+                    when "000" =>
+                        if funct7 = "0100000" then
+                            alu_sel <= "0001"; -- SUB
+                        else
+                            alu_sel <= "0000"; -- ADD
+                        end if;
+                    when "111" => alu_sel <= "0010"; -- AND
+                    when "110" => alu_sel <= "0011"; -- OR
+                    when "100" => alu_sel <= "0100"; -- XOR
+                    when "010" => alu_sel <= "0101"; -- SLT
+                    when "001" => alu_sel <= "0110"; -- SLL
+                    when "101" => alu_sel <= "0111"; -- SRL
+                    when others => alu_sel <= "0000";
+                end case;
 
             -- LW
             when "0000011" =>
