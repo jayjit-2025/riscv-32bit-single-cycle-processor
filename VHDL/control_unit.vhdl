@@ -55,7 +55,11 @@ begin
             when "0010011" =>
                 reg_write <= '1';
                 alu_src <= '1';
-                alu_sel <= "0000"; -- ADDI default
+                case funct3 is
+                    when "111" => alu_sel <= "0010"; -- ANDI
+                    when "110" => alu_sel <= "0011"; -- ORI
+                    when others => alu_sel <= "0000"; -- ADDI
+                end case;
 
             -- LW
             when "0000011" =>

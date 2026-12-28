@@ -28,7 +28,7 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 - [x] **15.** `test(cpu): verify ADDI execution via GHDL simulation`
 
 ## Day 6 — I-Type Logical (Dec 31)
-- [ ] **16.** `feat(control): decode ANDI and ORI via funct3 in VHDL/control_unit.vhdl`
+- [x] **16.** `feat(control): decode ANDI and ORI via funct3 in VHDL/control_unit.vhdl`
 - [ ] **17.** `feat(control): decode XORI via funct3 in VHDL/control_unit.vhdl`
 - [ ] **18.** `test(cpu): add and verify ANDI/ORI/XORI test cases`
 
