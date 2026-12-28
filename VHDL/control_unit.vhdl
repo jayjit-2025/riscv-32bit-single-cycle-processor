@@ -58,6 +58,7 @@ begin
                 case funct3 is
                     when "111" => alu_sel <= "0010"; -- ANDI
                     when "110" => alu_sel <= "0011"; -- ORI
+                    when "100" => alu_sel <= "0100"; -- XORI
                     when others => alu_sel <= "0000"; -- ADDI
                 end case;
 
