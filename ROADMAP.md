@@ -25,7 +25,7 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 ## Day 5 — I-Type Arithmetic (Dec 30)
 - [x] **13.** `feat(control): decode ADDI opcode (0010011) in VHDL/control_unit.vhdl`
 - [x] **14.** `feat(cpu): add I-type immediate handling for ADDI in VHDL/riscv_processor.vhdl`
-- [ ] **15.** `test(cpu): verify ADDI execution via GHDL simulation`
+- [x] **15.** `test(cpu): verify ADDI execution via GHDL simulation`
 
 ## Day 6 — I-Type Logical (Dec 31)
 - [ ] **16.** `feat(control): decode ANDI and ORI via funct3 in VHDL/control_unit.vhdl`

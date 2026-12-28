@@ -53,6 +53,10 @@ begin
             when "001000" =>
                 instruction <= x"001164B3";
 
+            -- ADDI x10, x1, 5 (10 + 5 = 15)
+            when "001001" =>
+                instruction <= x"00508513";
+
             when others =>
                 instruction <= x"00000000";
 
