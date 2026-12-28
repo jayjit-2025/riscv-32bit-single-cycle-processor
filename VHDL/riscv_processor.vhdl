@@ -108,7 +108,7 @@ begin
 
         case instruction(6 downto 0) is
 
-            when "0000011" =>
+            when "0000011" | "0010011" =>
                 immediate <= std_logic_vector(
                     resize(signed(instruction(31 downto 20)), 32));
 
