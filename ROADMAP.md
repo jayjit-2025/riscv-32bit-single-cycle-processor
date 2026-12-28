@@ -30,7 +30,7 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 ## Day 6 — I-Type Logical (Dec 31)
 - [x] **16.** `feat(control): decode ANDI and ORI via funct3 in VHDL/control_unit.vhdl`
 - [x] **17.** `feat(control): decode XORI via funct3 in VHDL/control_unit.vhdl`
-- [ ] **18.** `test(cpu): add and verify ANDI/ORI/XORI test cases`
+- [x] **18.** `test(cpu): add and verify ANDI/ORI/XORI test cases`
 
 ## Day 7 — Additional Branch Instructions (Jan 1)
 - [ ] **19.** `feat(cpu): add BNE branch condition logic`

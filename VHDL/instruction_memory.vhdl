@@ -57,6 +57,18 @@ begin
             when "001001" =>
                 instruction <= x"00508513";
 
+            -- ANDI x11, x1, 15 (10 & 15 = 10)
+            when "001010" =>
+                instruction <= x"00F0F593";
+
+            -- ORI x12, x1, 5 (10 | 5 = 15)
+            when "001011" =>
+                instruction <= x"0050E613";
+
+            -- XORI x13, x1, 15 (10 ^ 15 = 5)
+            when "001100" =>
+                instruction <= x"00F0C693";
+
             when others =>
                 instruction <= x"00000000";
 
