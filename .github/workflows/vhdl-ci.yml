@@ -28,14 +28,23 @@ jobs:
             VHDL/instruction_memory.vhdl \
             VHDL/data_memory.vhdl \
             VHDL/program_counter.vhdl \
+            VHDL/immediate_generator.vhdl \
             VHDL/riscv_processor.vhdl \
             TESTBENCH/alu_testbench.vhdl \
+            TESTBENCH/control_unit_testbench.vhdl \
+            TESTBENCH/register_file_testbench.vhdl \
+            TESTBENCH/data_memory_testbench.vhdl \
+            TESTBENCH/program_counter_testbench.vhdl \
+            TESTBENCH/immediate_generator_testbench.vhdl \
+            TESTBENCH/instruction_memory_testbench.vhdl \
             TESTBENCH/riscv_testbench.vhdl
 
-      - name: Elaborate and run ALU unit testbench
+      - name: Elaborate and run standalone unit testbenches
         run: |
-          ghdl -e --std=08 alu_tb
-          ghdl -r --std=08 alu_tb --assert-level=error
+          for tb in alu_tb control_unit_tb register_file_tb data_memory_tb program_counter_tb immediate_generator_tb instruction_memory_tb; do
+            ghdl -e --std=08 "$tb"
+            ghdl -r --std=08 "$tb" --assert-level=error
+          done
 
       - name: Elaborate and run RISC-V processor testbench
         run: |
