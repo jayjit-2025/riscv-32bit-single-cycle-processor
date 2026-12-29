@@ -36,11 +36,11 @@ architecture Behavioral of riscv_processor is
 
     signal pc_plus4 : STD_LOGIC_VECTOR(31 downto 0);
 
-    signal branch_target : STD_LOGIC_VECTOR(31 downto 0);
+    signal branch_target, jalr_target : STD_LOGIC_VECTOR(31 downto 0);
 
     signal reg_write, mem_read, mem_write : STD_LOGIC;
 
-    signal mem_to_reg, alu_src, branch : STD_LOGIC;
+    signal mem_to_reg, alu_src, branch, jump, jalr : STD_LOGIC;
 
     signal alu_sel : STD_LOGIC_VECTOR(3 downto 0);
 
@@ -81,6 +81,8 @@ begin
         mem_to_reg => mem_to_reg,
         alu_src => alu_src,
         branch => branch,
+        jump => jump,
+        jalr => jalr,
         alu_sel => alu_sel
     );
 
@@ -173,7 +175,8 @@ begin
 
     -- Write Back Selection
 
-    write_back_data <= memory_data when mem_to_reg = '1'
+    write_back_data <= pc_plus4 when (jump = '1' or jalr = '1')
+                       else memory_data when mem_to_reg = '1'
                        else alu_result;
 
 
@@ -184,6 +187,7 @@ begin
     branch_target <= std_logic_vector(
         signed(pc_current) + signed(immediate));
 
+    jalr_target <= alu_result and x"FFFFFFFE";
 
     branch_taken <= '1' when branch = '1' and (
                         (instruction(14 downto 12) = "000" and zero_flag = '1') or -- BEQ
@@ -191,8 +195,8 @@ begin
                         (instruction(14 downto 12) = "100" and lt_flag = '1')      -- BLT
                     ) else '0';
 
-    pc_next <= branch_target
-               when branch_taken = '1'
+    pc_next <= jalr_target when jalr = '1'
+               else branch_target when (jump = '1' or branch_taken = '1')
                else pc_plus4;
 
 
