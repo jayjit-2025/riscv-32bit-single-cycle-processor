@@ -89,6 +89,11 @@ begin
                     when others => alu_sel <= "0001"; -- BEQ (SUB, check zero = 1)
                 end case;
 
+            -- JAL (Jump and Link)
+            when "1101111" =>
+                reg_write <= '1';
+                jump <= '1';
+
             when others =>
                 null;
 
