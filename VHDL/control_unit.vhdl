@@ -109,6 +109,11 @@ begin
                 reg_write <= '1';
                 lui <= '1';
 
+            -- AUIPC (Add Upper Immediate to PC)
+            when "0010111" =>
+                reg_write <= '1';
+                auipc <= '1';
+
             when others =>
                 null;
 
