@@ -94,6 +94,12 @@ begin
                 reg_write <= '1';
                 jump <= '1';
 
+            -- JALR (Jump and Link Register)
+            when "1100111" =>
+                reg_write <= '1';
+                alu_src <= '1';
+                jalr <= '1';
+
             when others =>
                 null;
 
