@@ -76,10 +76,13 @@ begin
                 alu_src <= '1';
                 alu_sel <= "0000";
 
-            -- BEQ
+            -- Branch instructions (BEQ, BNE)
             when "1100011" =>
                 branch <= '1';
-                alu_sel <= "0001";
+                case funct3 is
+                    when "001" => alu_sel <= "0001"; -- BNE (SUB, check zero = 0)
+                    when others => alu_sel <= "0001"; -- BEQ (SUB, check zero = 1)
+                end case;
 
             when others =>
                 null;
