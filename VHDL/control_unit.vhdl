@@ -14,6 +14,8 @@ entity control_unit is
         branch     : out STD_LOGIC;
         jump       : out STD_LOGIC;
         jalr       : out STD_LOGIC;
+        lui        : out STD_LOGIC;
+        auipc      : out STD_LOGIC;
         alu_sel    : out STD_LOGIC_VECTOR(3 downto 0)
     );
 end control_unit;
@@ -32,6 +34,8 @@ begin
         branch     <= '0';
         jump       <= '0';
         jalr       <= '0';
+        lui        <= '0';
+        auipc      <= '0';
         alu_sel    <= "0000";
 
         case opcode is
@@ -99,6 +103,11 @@ begin
                 reg_write <= '1';
                 alu_src <= '1';
                 jalr <= '1';
+
+            -- LUI (Load Upper Immediate)
+            when "0110111" =>
+                reg_write <= '1';
+                lui <= '1';
 
             when others =>
                 null;
