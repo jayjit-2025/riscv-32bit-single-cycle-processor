@@ -69,6 +69,30 @@ begin
             when "001100" =>
                 instruction <= x"00F0C693";
 
+            -- BNE x1, x2, +8 (taken: 10 != 20 -> 0x3C)
+            when "001101" =>
+                instruction <= x"00209463";
+
+            -- ADD x14, x1, x1 (skipped by BNE)
+            when "001110" =>
+                instruction <= x"00108733";
+
+            -- BNE x1, x1, +8 (not taken: 10 == 10 -> 0x40)
+            when "001111" =>
+                instruction <= x"00109463";
+
+            -- BLT x1, x2, +8 (taken: 10 < 20 -> 0x48)
+            when "010000" =>
+                instruction <= x"0020C463";
+
+            -- ADD x15, x1, x1 (skipped by BLT)
+            when "010001" =>
+                instruction <= x"001087B3";
+
+            -- BLT x2, x1, +8 (not taken: 20 < 10 false -> 0x4C)
+            when "010010" =>
+                instruction <= x"00114463";
+
             when others =>
                 instruction <= x"00000000";
 
