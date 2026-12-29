@@ -17,3 +17,9 @@
 | `LW` | I-type | `0000011` | `010` | — | `rd = MEM[rs1 + imm]` |
 | `SW` | S-type | `0100011` | `010` | — | `MEM[rs1 + imm] = rs2` |
 | `BEQ` | B-type | `1100011` | `000` | — | `if (rs1 == rs2) PC += imm` |
+| `BNE` | B-type | `1100011` | `001` | — | `if (rs1 != rs2) PC += imm` |
+| `BLT` | B-type | `1100011` | `100` | — | `if (rs1 < rs2) PC += imm` (signed) |
+| `JAL` | J-type | `1101111` | — | — | `rd = PC + 4; PC += imm` |
+| `JALR` | I-type | `1100111` | `000` | — | `rd = PC + 4; PC = (rs1 + imm) & ~1` |
+| `LUI` | U-type | `0110111` | — | — | `rd = imm[31:12] << 12` |
+| `AUIPC` | U-type | `0010111` | — | — | `rd = PC + (imm[31:12] << 12)` |
