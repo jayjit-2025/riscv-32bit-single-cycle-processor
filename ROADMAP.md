@@ -33,23 +33,23 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 - [x] **18.** `test(cpu): add and verify ANDI/ORI/XORI test cases`
 
 ## Day 7 — Additional Branch Instructions (Jan 1)
-- [ ] **19.** `feat(cpu): add BNE branch condition logic`
-- [ ] **20.** `feat(cpu): add BLT signed branch comparison logic`
-- [ ] **21.** `test(cpu): verify taken and not-taken BEQ/BNE/BLT branches`
+- [x] **19.** `feat(cpu): add BNE branch condition logic`
+- [x] **20.** `feat(cpu): add BLT signed branch comparison logic`
+- [x] **21.** `test(cpu): verify taken and not-taken BEQ/BNE/BLT branches`
 
 ## Day 8 — Unconditional Jump JAL (Jan 2)
-- [ ] **22.** `feat(control): decode JAL opcode (1101111) in VHDL/control_unit.vhdl`
-- [ ] **23.** `feat(cpu): add J-type immediate generator and PC+4 write-back mux`
+- [x] **22.** `feat(control): decode JAL opcode (1101111) in VHDL/control_unit.vhdl`
+- [x] **23.** `feat(cpu): add J-type immediate generator and PC+4 write-back mux`
 - [ ] **24.** `test(cpu): verify JAL jump target and link register x1/rd update`
 
 ## Day 9 — Register Jump JALR (Jan 3)
-- [ ] **25.** `feat(control): decode JALR opcode (1100111) in VHDL/control_unit.vhdl`
-- [ ] **26.** `feat(cpu): add JALR target address calculation (rs1 + imm with LSB cleared)`
+- [x] **25.** `feat(control): decode JALR opcode (1100111) in VHDL/control_unit.vhdl`
+- [x] **26.** `feat(cpu): add JALR target address calculation (rs1 + imm with LSB cleared)`
 - [ ] **27.** `test(cpu): verify JALR jump-and-return sequence`
 
 ## Day 10 — Upper Immediates (Jan 4)
-- [ ] **28.** `feat(cpu): add LUI (0110111) U-type immediate support`
-- [ ] **29.** `feat(cpu): add AUIPC (0010111) PC-relative upper immediate support`
+- [x] **28.** `feat(cpu): add LUI (0110111) U-type immediate support`
+- [x] **29.** `feat(cpu): add AUIPC (0010111) PC-relative upper immediate support`
 - [ ] **30.** `test(cpu): verify LUI and AUIPC instruction execution`
 
 ## Day 11 — Self-Checking Testbenches (Jan 5)
@@ -58,19 +58,19 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 - [x] **33.** `test(regfile): add standalone TESTBENCH/register_file_testbench.vhdl`
 
 ## Day 12 — Immediate Generator Refactor (Jan 6)
-- [ ] **34.** `refactor(imm): extract VHDL/immediate_generator.vhdl from riscv_processor.vhdl`
-- [ ] **35.** `refactor(cpu): instantiate immediate_generator in VHDL/riscv_processor.vhdl`
-- [ ] **36.** `test(imm): add standalone TESTBENCH/immediate_generator_testbench.vhdl`
+- [x] **34.** `refactor(imm): extract VHDL/immediate_generator.vhdl from riscv_processor.vhdl`
+- [x] **35.** `refactor(cpu): instantiate immediate_generator in VHDL/riscv_processor.vhdl`
+- [x] **36.** `test(imm): add standalone TESTBENCH/immediate_generator_testbench.vhdl`
 
 ## Day 13 — Memory & PC Unit Tests + CI (Jan 7)
 - [x] **37.** `test(mem): add standalone TESTBENCH/data_memory_testbench.vhdl`
 - [x] **38.** `test(pc): add standalone TESTBENCH/program_counter_testbench.vhdl`
-- [ ] **39.** `ci: update Makefile and .github/workflows/vhdl-ci.yml to run all testbenches`
+- [x] **39.** `ci: update Makefile and .github/workflows/vhdl-ci.yml to run all testbenches`
 
 ## Day 14 — Technical Documentation (Jan 8)
 - [x] **40.** `docs: add docs/INSTRUCTION_SET.md reference table`
-- [ ] **41.** `docs: add docs/ARCHITECTURE.md datapath walkthrough`
-- [ ] **42.** `docs: add docs/TESTBENCH_GUIDE.md verification guide`
+- [x] **41.** `docs: add docs/ARCHITECTURE.md datapath walkthrough`
+- [x] **42.** `docs: add docs/TESTBENCH_GUIDE.md verification guide`
 
 ## Day 15 — Final Polish & Release Summary (Jan 9)
 - [ ] **43.** `docs: update README.md with complete implemented instruction set`
