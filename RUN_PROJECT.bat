@@ -67,6 +67,10 @@ echo   - VHDL\program_counter.vhdl
 ghdl -a --std=08 VHDL\program_counter.vhdl
 if errorlevel 1 goto :compile_error
 
+echo   - VHDL\immediate_generator.vhdl
+ghdl -a --std=08 VHDL\immediate_generator.vhdl
+if errorlevel 1 goto :compile_error
+
 echo   - VHDL\riscv_processor.vhdl
 ghdl -a --std=08 VHDL\riscv_processor.vhdl
 if errorlevel 1 goto :compile_error
