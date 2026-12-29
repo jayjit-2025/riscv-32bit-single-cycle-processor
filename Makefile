@@ -14,6 +14,7 @@ VHDL_SRCS := \
 	VHDL/instruction_memory.vhdl \
 	VHDL/data_memory.vhdl \
 	VHDL/program_counter.vhdl \
+	VHDL/immediate_generator.vhdl \
 	VHDL/riscv_processor.vhdl
 
 CPU_TB    := TESTBENCH/riscv_testbench.vhdl
