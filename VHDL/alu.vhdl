@@ -9,7 +9,8 @@ entity alu is
         ALU_Sel    : in  STD_LOGIC_VECTOR(3 downto 0);
         Result     : out STD_LOGIC_VECTOR(31 downto 0);
         XOR_Result : out STD_LOGIC_VECTOR(31 downto 0);
-        Zero       : out STD_LOGIC
+        Zero       : out STD_LOGIC;
+        LessThan   : out STD_LOGIC
     );
 end alu;
 
@@ -64,6 +65,12 @@ begin
             Zero <= '1';
         else
             Zero <= '0';
+        end if;
+
+        if SIGNED(A) < SIGNED(B) then
+            LessThan <= '1';
+        else
+            LessThan <= '0';
         end if;
 
     end process;
