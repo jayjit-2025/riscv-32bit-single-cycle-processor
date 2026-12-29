@@ -133,6 +133,9 @@ begin
                                   instruction(30 downto 25) &
                                   instruction(11 downto 8) & '0'), 32));
 
+            when "0110111" | "0010111" =>
+                immediate <= instruction(31 downto 12) & x"000";
+
             when others =>
                 immediate <= (others => '0');
 
