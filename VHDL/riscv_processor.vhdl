@@ -36,11 +36,11 @@ architecture Behavioral of riscv_processor is
 
     signal pc_plus4 : STD_LOGIC_VECTOR(31 downto 0);
 
-    signal branch_target, jalr_target : STD_LOGIC_VECTOR(31 downto 0);
+    signal branch_target, jalr_target, auipc_result : STD_LOGIC_VECTOR(31 downto 0);
 
     signal reg_write, mem_read, mem_write : STD_LOGIC;
 
-    signal mem_to_reg, alu_src, branch, jump, jalr : STD_LOGIC;
+    signal mem_to_reg, alu_src, branch, jump, jalr, lui, auipc : STD_LOGIC;
 
     signal alu_sel : STD_LOGIC_VECTOR(3 downto 0);
 
@@ -83,6 +83,8 @@ begin
         branch => branch,
         jump => jump,
         jalr => jalr,
+        lui => lui,
+        auipc => auipc,
         alu_sel => alu_sel
     );
 
@@ -178,7 +180,11 @@ begin
 
     -- Write Back Selection
 
+    auipc_result <= std_logic_vector(unsigned(pc_current) + unsigned(immediate));
+
     write_back_data <= pc_plus4 when (jump = '1' or jalr = '1')
+                       else immediate when lui = '1'
+                       else auipc_result when auipc = '1'
                        else memory_data when mem_to_reg = '1'
                        else alu_result;
 
