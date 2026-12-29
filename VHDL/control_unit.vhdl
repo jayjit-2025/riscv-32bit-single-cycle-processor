@@ -12,6 +12,8 @@ entity control_unit is
         mem_to_reg : out STD_LOGIC;
         alu_src    : out STD_LOGIC;
         branch     : out STD_LOGIC;
+        jump       : out STD_LOGIC;
+        jalr       : out STD_LOGIC;
         alu_sel    : out STD_LOGIC_VECTOR(3 downto 0)
     );
 end control_unit;
@@ -28,6 +30,8 @@ begin
         mem_to_reg <= '0';
         alu_src    <= '0';
         branch     <= '0';
+        jump       <= '0';
+        jalr       <= '0';
         alu_sel    <= "0000";
 
         case opcode is
