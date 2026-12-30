@@ -44,7 +44,7 @@ architecture Behavioral of riscv_processor is
 
     signal alu_sel : STD_LOGIC_VECTOR(3 downto 0);
 
-    signal zero_flag, lt_flag, branch_taken : STD_LOGIC;
+    signal zero_flag, lt_flag, ltu_flag, branch_taken : STD_LOGIC;
 
 begin
 
@@ -129,7 +129,8 @@ begin
         ALU_Sel => alu_sel,
         Result => alu_result,
         Zero => zero_flag,
-        LessThan => lt_flag
+        LessThan => lt_flag,
+        LessThanU => ltu_flag
     );
 
 
@@ -169,7 +170,10 @@ begin
     branch_taken <= '1' when branch = '1' and (
                         (instruction(14 downto 12) = "000" and zero_flag = '1') or -- BEQ
                         (instruction(14 downto 12) = "001" and zero_flag = '0') or -- BNE
-                        (instruction(14 downto 12) = "100" and lt_flag = '1')      -- BLT
+                        (instruction(14 downto 12) = "100" and lt_flag = '1')   or -- BLT
+                        (instruction(14 downto 12) = "101" and lt_flag = '0')   or -- BGE
+                        (instruction(14 downto 12) = "110" and ltu_flag = '1')  or -- BLTU
+                        (instruction(14 downto 12) = "111" and ltu_flag = '0')     -- BGEU
                     ) else '0';
 
     pc_next <= jalr_target when jalr = '1'
