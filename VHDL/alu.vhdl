@@ -10,7 +10,8 @@ entity alu is
         Result     : out STD_LOGIC_VECTOR(31 downto 0);
         XOR_Result : out STD_LOGIC_VECTOR(31 downto 0);
         Zero       : out STD_LOGIC;
-        LessThan   : out STD_LOGIC
+        LessThan   : out STD_LOGIC;
+        LessThanU  : out STD_LOGIC
     );
 end alu;
 
@@ -71,6 +72,12 @@ begin
             LessThan <= '1';
         else
             LessThan <= '0';
+        end if;
+
+        if UNSIGNED(A) < UNSIGNED(B) then
+            LessThanU <= '1';
+        else
+            LessThanU <= '0';
         end if;
 
     end process;
