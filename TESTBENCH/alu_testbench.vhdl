@@ -98,6 +98,20 @@ begin
         wait for 10 ns;
         assert Result = x"00000004" report "SRL test failed" severity error;
 
+        -- Test 10: SRA (0xFFFFFFF0 >>> 2 = 0xFFFFFFFC)
+        A <= x"FFFFFFF0";
+        B <= x"00000002";
+        ALU_Sel <= "1000";
+        wait for 10 ns;
+        assert Result = x"FFFFFFFC" report "SRA test failed" severity error;
+
+        -- Test 11: SLTU (unsigned: 3 < 0xFFFFFFFB)
+        A <= x"00000003";
+        B <= x"FFFFFFFB";
+        ALU_Sel <= "1001";
+        wait for 10 ns;
+        assert Result = x"00000001" report "SLTU test failed" severity error;
+
         report "All ALU tests passed!" severity note;
 
         wait;
