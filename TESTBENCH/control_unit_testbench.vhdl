@@ -40,6 +40,16 @@ begin
         wait for 10 ns;
         assert reg_write = '1' and alu_sel = "0001" report "SUB control failed" severity error;
 
+        -- SLTU
+        funct3 <= "011"; funct7 <= "0000000";
+        wait for 10 ns;
+        assert reg_write = '1' and alu_sel = "1001" report "SLTU control failed" severity error;
+
+        -- SRA
+        funct3 <= "101"; funct7 <= "0100000";
+        wait for 10 ns;
+        assert reg_write = '1' and alu_sel = "1000" report "SRA control failed" severity error;
+
         -- LW
         opcode <= "0000011"; funct3 <= "010"; funct7 <= "0000000";
         wait for 10 ns;
