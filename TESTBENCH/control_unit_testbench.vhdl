@@ -70,6 +70,21 @@ begin
         wait for 10 ns;
         assert branch = '1' and alu_sel = "0101" report "BLT control failed" severity error;
 
+        -- BGE
+        opcode <= "1100011"; funct3 <= "101";
+        wait for 10 ns;
+        assert branch = '1' and alu_sel = "0101" report "BGE control failed" severity error;
+
+        -- BLTU
+        opcode <= "1100011"; funct3 <= "110";
+        wait for 10 ns;
+        assert branch = '1' and alu_sel = "1001" report "BLTU control failed" severity error;
+
+        -- BGEU
+        opcode <= "1100011"; funct3 <= "111";
+        wait for 10 ns;
+        assert branch = '1' and alu_sel = "1001" report "BGEU control failed" severity error;
+
         -- JAL
         opcode <= "1101111"; funct3 <= "000";
         wait for 10 ns;
