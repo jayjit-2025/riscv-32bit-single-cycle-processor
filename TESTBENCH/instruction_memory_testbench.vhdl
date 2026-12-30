@@ -34,6 +34,18 @@ begin
         address <= x"00000040"; wait for 10 ns;
         assert instruction = x"0020C463" report "0x40 BLT failed" severity error;
 
+        address <= x"0000004C"; wait for 10 ns;
+        assert instruction = x"0080086F" report "0x4C JAL failed" severity error;
+
+        address <= x"00000054"; wait for 10 ns;
+        assert instruction = x"00C80967" report "0x54 JALR failed" severity error;
+
+        address <= x"0000005C"; wait for 10 ns;
+        assert instruction = x"12345A37" report "0x5C LUI failed" severity error;
+
+        address <= x"00000060"; wait for 10 ns;
+        assert instruction = x"00001A97" report "0x60 AUIPC failed" severity error;
+
         address <= x"000000FC"; wait for 10 ns;
         assert instruction = x"00000000" report "Default NOP failed" severity error;
 
