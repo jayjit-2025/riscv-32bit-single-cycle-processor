@@ -75,6 +75,34 @@ echo   - VHDL\riscv_processor.vhdl
 ghdl -a --std=08 VHDL\riscv_processor.vhdl
 if errorlevel 1 goto :compile_error
 
+echo   - TESTBENCH\alu_testbench.vhdl
+ghdl -a --std=08 TESTBENCH\alu_testbench.vhdl
+if errorlevel 1 goto :compile_error
+
+echo   - TESTBENCH\control_unit_testbench.vhdl
+ghdl -a --std=08 TESTBENCH\control_unit_testbench.vhdl
+if errorlevel 1 goto :compile_error
+
+echo   - TESTBENCH\register_file_testbench.vhdl
+ghdl -a --std=08 TESTBENCH\register_file_testbench.vhdl
+if errorlevel 1 goto :compile_error
+
+echo   - TESTBENCH\data_memory_testbench.vhdl
+ghdl -a --std=08 TESTBENCH\data_memory_testbench.vhdl
+if errorlevel 1 goto :compile_error
+
+echo   - TESTBENCH\program_counter_testbench.vhdl
+ghdl -a --std=08 TESTBENCH\program_counter_testbench.vhdl
+if errorlevel 1 goto :compile_error
+
+echo   - TESTBENCH\immediate_generator_testbench.vhdl
+ghdl -a --std=08 TESTBENCH\immediate_generator_testbench.vhdl
+if errorlevel 1 goto :compile_error
+
+echo   - TESTBENCH\instruction_memory_testbench.vhdl
+ghdl -a --std=08 TESTBENCH\instruction_memory_testbench.vhdl
+if errorlevel 1 goto :compile_error
+
 echo   - TESTBENCH\riscv_testbench.vhdl
 ghdl -a --std=08 TESTBENCH\riscv_testbench.vhdl
 if errorlevel 1 goto :compile_error
@@ -82,8 +110,29 @@ if errorlevel 1 goto :compile_error
 echo [OK] All VHDL files compiled successfully.
 echo.
 
-REM 4. Elaborate the existing processor testbench
-echo [STEP 2/3] Elaborating testbench (riscv_testbench)...
+REM 4. Elaborate and run standalone unit testbenches
+echo [STEP 2/3] Running standalone unit testbenches...
+for %%T in (alu_tb control_unit_tb register_file_tb data_memory_tb program_counter_tb immediate_generator_tb instruction_memory_tb) do (
+    ghdl -e --std=08 %%T
+    if errorlevel 1 (
+        echo [ERROR] Elaboration of %%T failed.
+        echo.
+        pause
+        exit /b 1
+    )
+    ghdl -r --std=08 %%T --assert-level=error
+    if errorlevel 1 (
+        echo [ERROR] Unit test %%T failed.
+        echo.
+        pause
+        exit /b 1
+    )
+)
+echo [OK] All standalone unit testbenches passed.
+echo.
+
+REM Elaborate the existing processor testbench
+echo   - Elaborating riscv_testbench...
 ghdl -e --std=08 riscv_testbench
 if errorlevel 1 (
     echo [ERROR] Elaboration of riscv_testbench failed.
