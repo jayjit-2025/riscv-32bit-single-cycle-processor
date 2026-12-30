@@ -70,6 +70,7 @@ begin
                 reg_write <= '1';
                 alu_src <= '1';
                 case funct3 is
+                    when "001" => alu_sel <= "0110"; -- SLLI
                     when "010" => alu_sel <= "0101"; -- SLTI
                     when "011" => alu_sel <= "1001"; -- SLTIU
                     when "111" => alu_sel <= "0010"; -- ANDI
