@@ -73,6 +73,12 @@ begin
                     when "001" => alu_sel <= "0110"; -- SLLI
                     when "010" => alu_sel <= "0101"; -- SLTI
                     when "011" => alu_sel <= "1001"; -- SLTIU
+                    when "101" =>
+                        if funct7 = "0100000" then
+                            alu_sel <= "1000"; -- SRAI
+                        else
+                            alu_sel <= "0111"; -- SRLI
+                        end if;
                     when "111" => alu_sel <= "0010"; -- ANDI
                     when "110" => alu_sel <= "0011"; -- ORI
                     when "100" => alu_sel <= "0100"; -- XORI
