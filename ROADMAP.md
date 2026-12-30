@@ -40,20 +40,20 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 ## Day 8 — Unconditional Jump JAL (Jan 2)
 - [x] **22.** `feat(control): decode JAL opcode (1101111) in VHDL/control_unit.vhdl`
 - [x] **23.** `feat(cpu): add J-type immediate generator and PC+4 write-back mux`
-- [ ] **24.** `test(cpu): verify JAL jump target and link register x1/rd update`
+- [x] **24.** `test(cpu): verify JAL jump target and link register x1/rd update`
 
 ## Day 9 — Register Jump JALR (Jan 3)
 - [x] **25.** `feat(control): decode JALR opcode (1100111) in VHDL/control_unit.vhdl`
 - [x] **26.** `feat(cpu): add JALR target address calculation (rs1 + imm with LSB cleared)`
-- [ ] **27.** `test(cpu): verify JALR jump-and-return sequence`
+- [x] **27.** `test(cpu): verify JALR jump-and-return sequence`
 
 ## Day 10 — Upper Immediates (Jan 4)
 - [x] **28.** `feat(cpu): add LUI (0110111) U-type immediate support`
 - [x] **29.** `feat(cpu): add AUIPC (0010111) PC-relative upper immediate support`
-- [ ] **30.** `test(cpu): verify LUI and AUIPC instruction execution`
+- [x] **30.** `test(cpu): verify LUI and AUIPC instruction execution`
 
 ## Day 11 — Self-Checking Testbenches (Jan 5)
-- [ ] **31.** `test(cpu): add self-checking assertions to TESTBENCH/riscv_testbench.vhdl`
+- [x] **31.** `test(cpu): add self-checking assertions to TESTBENCH/riscv_testbench.vhdl`
 - [x] **32.** `test(control): add standalone TESTBENCH/control_unit_testbench.vhdl`
 - [x] **33.** `test(regfile): add standalone TESTBENCH/register_file_testbench.vhdl`
 
@@ -73,6 +73,6 @@ Each item below is a genuine, incremental improvement to the 32-bit single-cycle
 - [x] **42.** `docs: add docs/TESTBENCH_GUIDE.md verification guide`
 
 ## Day 15 — Final Polish & Release Summary (Jan 9)
-- [ ] **43.** `docs: update README.md with complete implemented instruction set`
-- [ ] **44.** `build: update RUN_PROJECT.bat to run the full verification suite`
+- [x] **43.** `docs: update README.md with complete implemented instruction set`
+- [x] **44.** `build: update RUN_PROJECT.bat to run the full verification suite`
 - [x] **45.** `docs: add CHANGELOG.md summarizing all 45 improvements`
