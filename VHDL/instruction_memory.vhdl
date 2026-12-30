@@ -109,6 +109,14 @@ begin
             when "010110" =>
                 instruction <= x"001089B3";
 
+            -- LUI x20, 0x12345 (x20 = 0x12345000)
+            when "010111" =>
+                instruction <= x"12345A37";
+
+            -- AUIPC x21, 0x00001 (x21 = 0x60 + 0x1000 = 0x1060)
+            when "011000" =>
+                instruction <= x"00001A97";
+
             when others =>
                 instruction <= x"00000000";
 
