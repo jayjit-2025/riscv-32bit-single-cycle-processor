@@ -523,7 +523,11 @@ This project successfully designs, integrates, and simulates a simplified 32-bit
 
 - [Architecture Overview](docs/ARCHITECTURE.md)
 - [ALU Design & Expansion](docs/ALU_DESIGN.md)
+- [4-Bit ALU Operations Reference](docs/ALU_OPERATIONS.md)
 - [Control Signal Reference](docs/CONTROL_SIGNALS.md)
+- [Debug Signals & GTKWave Guide](docs/DEBUG_SIGNALS.md)
+- [5-Stage Pipeline Design Roadmap](docs/PIPELINE_DESIGN.md)
+- [Verification Summary (8 Testbenches)](docs/VERIFICATION_SUMMARY.md)
 - [Register File Map](docs/REGISTER_MAP.md)
 - [Memory Map](docs/MEMORY_MAP.md)
 - [Branch Logic (`BEQ`)](docs/BRANCH_LOGIC.md)
