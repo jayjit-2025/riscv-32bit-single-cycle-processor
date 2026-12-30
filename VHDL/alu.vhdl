@@ -57,6 +57,13 @@ begin
             when "1000" =>
                 temp := UNSIGNED(shift_right(SIGNED(A), to_integer(UNSIGNED(B(4 downto 0)))));
 
+            when "1001" =>
+                if UNSIGNED(A) < UNSIGNED(B) then
+                    temp := to_unsigned(1, 32);
+                else
+                    temp := (others => '0');
+                end if;
+
             when others =>
                 temp := (others => '0');
 
