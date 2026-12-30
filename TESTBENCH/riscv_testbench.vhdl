@@ -82,7 +82,29 @@ begin
         assert debug_pc = x"00000018" and debug_alu_result = x"0000000A"
             report "SUB x7, x2, x1 assertion failed" severity error;
 
-        wait for 53 ns; -- t = 120 ns
+        wait for 10 ns; -- t = 77 ns (PC = 0x1C: AND x8, x2, x1)
+        assert debug_pc = x"0000001C" and debug_alu_result = x"00000000" and debug_zero = '1'
+            report "AND x8, x2, x1 assertion failed" severity error;
+
+        wait for 10 ns; -- t = 87 ns (PC = 0x20: OR x9, x2, x1)
+        assert debug_pc = x"00000020" and debug_alu_result = x"0000001E"
+            report "OR x9, x2, x1 assertion failed" severity error;
+
+        wait for 10 ns; -- t = 97 ns (PC = 0x24: ADDI x10, x1, 5)
+        assert debug_pc = x"00000024" and debug_alu_result = x"0000000F"
+            report "ADDI x10, x1, 5 assertion failed" severity error;
+
+        wait for 10 ns; -- t = 107 ns (PC = 0x28: ANDI x11, x1, 15)
+        assert debug_pc = x"00000028" and debug_alu_result = x"0000000A"
+            report "ANDI x11, x1, 15 assertion failed" severity error;
+
+        wait for 10 ns; -- t = 117 ns (PC = 0x2C: ORI x12, x1, 5)
+        assert debug_pc = x"0000002C" and debug_alu_result = x"0000000F"
+            report "ORI x12, x1, 5 assertion failed" severity error;
+
+        wait for 10 ns; -- t = 127 ns (PC = 0x30: XORI x13, x1, 15)
+        assert debug_pc = x"00000030" and debug_alu_result = x"00000005"
+            report "XORI x13, x1, 15 assertion failed" severity error;
 
         report "RISC-V Processor Simulation Completed!"
         severity note;
