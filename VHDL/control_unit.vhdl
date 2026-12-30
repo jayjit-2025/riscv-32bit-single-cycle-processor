@@ -65,11 +65,13 @@ begin
                     when others => alu_sel <= "0000";
                 end case;
 
-            -- I-type arithmetic/logical (ADDI, ANDI, ORI, XORI)
+            -- I-type arithmetic/logical (ADDI, SLTI, SLTIU, ANDI, ORI, XORI)
             when "0010011" =>
                 reg_write <= '1';
                 alu_src <= '1';
                 case funct3 is
+                    when "010" => alu_sel <= "0101"; -- SLTI
+                    when "011" => alu_sel <= "1001"; -- SLTIU
                     when "111" => alu_sel <= "0010"; -- ANDI
                     when "110" => alu_sel <= "0011"; -- ORI
                     when "100" => alu_sel <= "0100"; -- XORI
