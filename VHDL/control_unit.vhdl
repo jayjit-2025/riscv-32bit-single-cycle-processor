@@ -84,13 +84,15 @@ begin
                 alu_src <= '1';
                 alu_sel <= "0000";
 
-            -- Branch instructions (BEQ, BNE, BLT, BGE)
+            -- Branch instructions (BEQ, BNE, BLT, BGE, BLTU, BGEU)
             when "1100011" =>
                 branch <= '1';
                 case funct3 is
                     when "001" => alu_sel <= "0001"; -- BNE (SUB, check zero = 0)
                     when "100" => alu_sel <= "0101"; -- BLT (SLT, check lt = 1)
                     when "101" => alu_sel <= "0101"; -- BGE (SLT, check lt = 0)
+                    when "110" => alu_sel <= "1001"; -- BLTU (SLTU, check ltu = 1)
+                    when "111" => alu_sel <= "1001"; -- BGEU (SLTU, check ltu = 0)
                     when others => alu_sel <= "0001"; -- BEQ (SUB, check zero = 1)
                 end case;
 
