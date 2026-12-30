@@ -58,7 +58,31 @@ begin
 
         reset <= '0';
 
-        wait for 100 ns;
+        wait for 2 ns; -- t = 22 ns (PC = 0x00: ADD x3, x1, x2)
+        assert debug_pc = x"00000000" and debug_alu_result = x"0000001E" and debug_reg_write = '1'
+            report "ADD x3, x1, x2 assertion failed" severity error;
+
+        wait for 5 ns; -- t = 27 ns (PC = 0x04: SW x3, 0(x0))
+        assert debug_pc = x"00000004" and debug_mem_write = '1'
+            report "SW x3, 0(x0) assertion failed" severity error;
+
+        wait for 10 ns; -- t = 37 ns (PC = 0x08: LW x4, 0(x0))
+        assert debug_pc = x"00000008" and debug_reg_write = '1'
+            report "LW x4, 0(x0) assertion failed" severity error;
+
+        wait for 10 ns; -- t = 47 ns (PC = 0x0C: BEQ x3, x4, +8)
+        assert debug_pc = x"0000000C" and debug_zero = '1'
+            report "BEQ x3, x4, +8 assertion failed" severity error;
+
+        wait for 10 ns; -- t = 57 ns (PC = 0x14: branch taken, skipped 0x10)
+        assert debug_pc = x"00000014" and debug_alu_result = x"0000001E"
+            report "BEQ branch target 0x14 assertion failed" severity error;
+
+        wait for 10 ns; -- t = 67 ns (PC = 0x18: SUB x7, x2, x1)
+        assert debug_pc = x"00000018" and debug_alu_result = x"0000000A"
+            report "SUB x7, x2, x1 assertion failed" severity error;
+
+        wait for 53 ns; -- t = 120 ns
 
         report "RISC-V Processor Simulation Completed!"
         severity note;
