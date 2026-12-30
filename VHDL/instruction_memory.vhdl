@@ -93,6 +93,14 @@ begin
             when "010010" =>
                 instruction <= x"00114463";
 
+            -- JAL x16, +8 (jump to 0x54, link x16 = 0x50)
+            when "010011" =>
+                instruction <= x"0080086F";
+
+            -- ADD x17, x1, x1 (skipped by JAL)
+            when "010100" =>
+                instruction <= x"001088B3";
+
             when others =>
                 instruction <= x"00000000";
 
