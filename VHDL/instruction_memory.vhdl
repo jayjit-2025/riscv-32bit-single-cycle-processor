@@ -101,6 +101,14 @@ begin
             when "010100" =>
                 instruction <= x"001088B3";
 
+            -- JALR x18, x16, 12 (jump to 0x50 + 12 = 0x5C, link x18 = 0x58)
+            when "010101" =>
+                instruction <= x"00C80967";
+
+            -- ADD x19, x1, x1 (skipped by JALR)
+            when "010110" =>
+                instruction <= x"001089B3";
+
             when others =>
                 instruction <= x"00000000";
 
