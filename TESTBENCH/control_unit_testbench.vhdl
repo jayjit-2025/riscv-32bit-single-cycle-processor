@@ -70,6 +70,31 @@ begin
         wait for 10 ns;
         assert reg_write = '1' and alu_src = '1' and alu_sel = "0000" report "ADDI control failed" severity error;
 
+        -- SLTI
+        opcode <= "0010011"; funct3 <= "010"; funct7 <= "0000000";
+        wait for 10 ns;
+        assert reg_write = '1' and alu_src = '1' and alu_sel = "0101" report "SLTI control failed" severity error;
+
+        -- SLTIU
+        opcode <= "0010011"; funct3 <= "011";
+        wait for 10 ns;
+        assert reg_write = '1' and alu_src = '1' and alu_sel = "1001" report "SLTIU control failed" severity error;
+
+        -- SLLI
+        opcode <= "0010011"; funct3 <= "001"; funct7 <= "0000000";
+        wait for 10 ns;
+        assert reg_write = '1' and alu_src = '1' and alu_sel = "0110" report "SLLI control failed" severity error;
+
+        -- SRLI
+        opcode <= "0010011"; funct3 <= "101"; funct7 <= "0000000";
+        wait for 10 ns;
+        assert reg_write = '1' and alu_src = '1' and alu_sel = "0111" report "SRLI control failed" severity error;
+
+        -- SRAI
+        opcode <= "0010011"; funct3 <= "101"; funct7 <= "0100000";
+        wait for 10 ns;
+        assert reg_write = '1' and alu_src = '1' and alu_sel = "1000" report "SRAI control failed" severity error;
+
         -- BNE
         opcode <= "1100011"; funct3 <= "001";
         wait for 10 ns;
