@@ -54,6 +54,9 @@ begin
             when "0111" =>
                 temp := shift_right(UNSIGNED(A), to_integer(UNSIGNED(B(4 downto 0))));
 
+            when "1000" =>
+                temp := UNSIGNED(shift_right(SIGNED(A), to_integer(UNSIGNED(B(4 downto 0)))));
+
             when others =>
                 temp := (others => '0');
 
