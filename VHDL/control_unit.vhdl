@@ -40,7 +40,7 @@ begin
 
         case opcode is
 
-            -- R-type (ADD, SUB, AND, OR, XOR, SLT, SLL, SRL)
+            -- R-type (ADD, SUB, AND, OR, XOR, SLT, SLTU, SLL, SRL, SRA)
             when "0110011" =>
                 reg_write <= '1';
                 case funct3 is
@@ -54,8 +54,14 @@ begin
                     when "110" => alu_sel <= "0011"; -- OR
                     when "100" => alu_sel <= "0100"; -- XOR
                     when "010" => alu_sel <= "0101"; -- SLT
+                    when "011" => alu_sel <= "1001"; -- SLTU
                     when "001" => alu_sel <= "0110"; -- SLL
-                    when "101" => alu_sel <= "0111"; -- SRL
+                    when "101" =>
+                        if funct7 = "0100000" then
+                            alu_sel <= "1000"; -- SRA
+                        else
+                            alu_sel <= "0111"; -- SRL
+                        end if;
                     when others => alu_sel <= "0000";
                 end case;
 
