@@ -113,15 +113,22 @@ RISC_V_Processor/
 ├── VHDL/
 │   ├── program_counter.vhdl      # 32-bit PC register with async reset
 │   ├── instruction_memory.vhdl   # Read-only memory with preloaded test program
-│   ├── control_unit.vhdl         # Opcode decoder generating datapath control signals
+│   ├── control_unit.vhdl         # Full opcode/funct3/funct7 decoder
 │   ├── register_file.vhdl        # 32 x 32-bit register file (x0 hardwired to 0)
-│   ├── alu.vhdl                  # 32-bit ALU (ADD, SUB) with Zero flag
+│   ├── immediate_generator.vhdl  # I/S/B/J/U-type immediate sign extender
+│   ├── alu.vhdl                  # 32-bit ALU (10 ops, Zero/LT/LTU flags)
 │   ├── data_memory.vhdl          # 64 x 32-bit word-addressed data memory
-│   └── riscv_processor.vhdl      # Top-level structural integration + Immediate Gen
+│   └── riscv_processor.vhdl      # Top-level structural integration
 │
 ├── TESTBENCH/
-│   ├── alu_testbench.vhdl        # Unit testbench for the ALU module
-│   └── riscv_testbench.vhdl      # Top-level simulation testbench for the processor
+│   ├── alu_testbench.vhdl
+│   ├── control_unit_testbench.vhdl
+│   ├── register_file_testbench.vhdl
+│   ├── data_memory_testbench.vhdl
+│   ├── program_counter_testbench.vhdl
+│   ├── immediate_generator_testbench.vhdl
+│   ├── instruction_memory_testbench.vhdl
+│   └── riscv_testbench.vhdl
 │
 ├── REPORT/
 │   └── output_screenshots/
@@ -509,6 +516,8 @@ This project successfully designs, integrates, and simulates a simplified 32-bit
 - Extend the single-cycle architecture into a classic 5-stage pipelined RISC-V processor (IF, ID, EX, MEM, WB) with hazard detection and forwarding.
 
 ---
+
+> **Update:** The processor has since been expanded beyond the initial 4-instruction baseline to decode and execute **31 RV32I instructions** (`ADD`, `SUB`, `AND`, `OR`, `XOR`, `SLT`, `SLTU`, `SLL`, `SRL`, `SRA`, `ADDI`, `SLTI`, `SLTIU`, `SLLI`, `SRLI`, `SRAI`, `ANDI`, `ORI`, `XORI`, `LW`, `SW`, `BEQ`, `BNE`, `BLT`, `BGE`, `BLTU`, `BGEU`, `JAL`, `JALR`, `LUI`, `AUIPC` — see [docs/INSTRUCTION_SET.md](docs/INSTRUCTION_SET.md)) with 8 self-checking GHDL testbenches.
 
 ## Additional Documentation
 
