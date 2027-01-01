@@ -47,6 +47,12 @@ begin
         read_reg1 <= "00101"; wait for 5 ns;
         assert read_data1 = x"0000002A" report "x5 write/read failed" severity error;
 
+        -- Attempt write to x5 with reg_write = '0' (must not change)
+        write_reg <= "00101"; write_data <= x"DEADBEEF"; reg_write <= '0';
+        clk <= '1'; wait for 5 ns; clk <= '0'; wait for 5 ns;
+        read_reg1 <= "00101"; wait for 5 ns;
+        assert read_data1 = x"0000002A" report "reg_write=0 protection failed" severity error;
+
         report "All register_file tests passed!" severity note;
         wait;
     end process;
