@@ -26,6 +26,10 @@ begin
         clk <= '1'; wait for 5 ns; clk <= '0'; wait for 5 ns;
         assert pc = x"00000014" report "PC branch update to 0x14 failed" severity error;
 
+        -- Asynchronous reset mid-execution
+        reset <= '1'; wait for 5 ns;
+        assert pc = x"00000000" report "PC async reset mid-execution failed" severity error;
+
         report "All program_counter tests passed!" severity note;
         wait;
     end process;
