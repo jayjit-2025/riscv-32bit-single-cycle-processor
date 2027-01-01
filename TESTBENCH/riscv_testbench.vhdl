@@ -106,6 +106,34 @@ begin
         assert debug_pc = x"00000030" and debug_alu_result = x"00000005"
             report "XORI x13, x1, 15 assertion failed" severity error;
 
+        wait for 10 ns; -- t = 137 ns (PC = 0x34: BNE x1, x2, +8 taken -> 0x3C)
+        assert debug_pc = x"00000034" and debug_zero = '0'
+            report "BNE x1, x2, +8 assertion failed" severity error;
+
+        wait for 10 ns; -- t = 147 ns (PC = 0x3C: BNE x1, x1, +8 not taken -> 0x40)
+        assert debug_pc = x"0000003C" and debug_zero = '1'
+            report "BNE not-taken assertion failed" severity error;
+
+        wait for 10 ns; -- t = 157 ns (PC = 0x40: BLT x1, x2, +8 taken -> 0x48)
+        assert debug_pc = x"00000040" and debug_alu_result = x"00000001"
+            report "BLT taken assertion failed" severity error;
+
+        wait for 10 ns; -- t = 167 ns (PC = 0x48: BLT x2, x1, +8 not taken -> 0x4C)
+        assert debug_pc = x"00000048" and debug_alu_result = x"00000000"
+            report "BLT not-taken assertion failed" severity error;
+
+        wait for 10 ns; -- t = 177 ns (PC = 0x4C: JAL x16, +8 -> 0x54)
+        assert debug_pc = x"0000004C" and debug_reg_write = '1'
+            report "JAL assertion failed" severity error;
+
+        wait for 10 ns; -- t = 187 ns (PC = 0x54: JALR x18, x16, 12 -> 0x5C)
+        assert debug_pc = x"00000054" and debug_reg_write = '1'
+            report "JALR assertion failed" severity error;
+
+        wait for 10 ns; -- t = 197 ns (PC = 0x5C: LUI x20, 0x12345)
+        assert debug_pc = x"0000005C" and debug_reg_write = '1'
+            report "LUI assertion failed" severity error;
+
         report "RISC-V Processor Simulation Completed!"
         severity note;
 
