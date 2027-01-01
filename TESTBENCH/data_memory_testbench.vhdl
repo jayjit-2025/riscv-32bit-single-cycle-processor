@@ -29,6 +29,20 @@ begin
         mem_read <= '0'; wait for 5 ns;
         assert read_data = x"00000000" report "data_memory mem_read=0 failed" severity error;
 
+        -- Multi-address write/read check at 0x04 and 0x08
+        address <= x"00000004"; write_data <= x"12345678"; mem_write <= '1';
+        clk <= '1'; wait for 5 ns; clk <= '0'; wait for 5 ns;
+        address <= x"00000008"; write_data <= x"AABBCCDD";
+        clk <= '1'; wait for 5 ns; clk <= '0'; wait for 5 ns;
+        mem_write <= '0'; mem_read <= '1';
+
+        address <= x"00000004"; wait for 5 ns;
+        assert read_data = x"12345678" report "data_memory 0x04 failed" severity error;
+        address <= x"00000008"; wait for 5 ns;
+        assert read_data = x"AABBCCDD" report "data_memory 0x08 failed" severity error;
+        address <= x"00000000"; wait for 5 ns;
+        assert read_data = x"0000001E" report "data_memory 0x00 persistence failed" severity error;
+
         report "All data_memory tests passed!" severity note;
         wait;
     end process;
